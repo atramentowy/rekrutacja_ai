@@ -5,9 +5,9 @@
 ## Źródło danych
 Rabie El Kharoua, *Predicting Hiring Decisions in Recruitment Data*, Kaggle: https://www.kaggle.com/datasets/rabieelkharoua/predicting-hiring-decisions-in-recruitment-data
 
-Zbiór syntetyczny, 1500 rekordów, 10 cech i binarna etykieta `HiringDecision` (0 = nie zatrudniono, 1 = zatrudniono), licencja CC BY 4.0. Dane służą wyłącznie demonstracji metod uczenia maszynowego. Projekt nie może być wykorzystywany do podejmowania rzeczywistych decyzji rekrutacyjnych.
+Zbiór syntetyczny, 1500 rekordów, 10 cech i binarna etykieta `HiringDecision` (0 = nie spełnia wymagań, 1 = spełnia wymagań), licencja CC BY 4.0. Dane służą wyłącznie demonstracji metod uczenia maszynowego. Projekt nie może być wykorzystywany do podejmowania rzeczywistych decyzji rekrutacyjnych.
 
-**Ważna różnica względem początkowego pomysłu:** ten konkretny zbiór nie zawiera liczby projektów. W aplikacji używamy tylko sześciu cech rzeczywiście dostępnych w zbiorze: `EducationLevel`, `ExperienceYears`, `PreviousCompanies`, `InterviewScore`, `SkillScore`, `RecruitmentStrategy`. Nie dopisujemy fikcyjnych kolumn. Model przewiduje historyczną etykietę zatrudnienia, a nie obiektywnie stwierdza, czy kandydat „spełnia wymagania”.
+**Ważna różnica względem początkowego pomysłu:** ten konkretny zbiór nie zawiera liczby projektów. W aplikacji używamy tylko sześciu cech rzeczywiście dostępnych w zbiorze: `EducationLevel`, `ExperienceYears`, `PreviousCompanies`, `InterviewScore`, `SkillScore`, `RecruitmentStrategy`. Nie dopisujemy fikcyjnych kolumn. Model przewiduje historyczną etykietę rekrutacyjną 0/1, którą prezentujemy jako „spełnia / nie spełnia wymagań”. Nie jest to obiektywna ocena kwalifikacji kandydata.
 
 ## Uruchomienie
 1. Zainstaluj Python 3.11 lub 3.12.

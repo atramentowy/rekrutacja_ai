@@ -8,7 +8,7 @@ class DatabaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with patch.object(database, 'DB', Path(tmp)/'test.sqlite3'):
                 database.init_db()
-                database.save_prediction({'ExperienceYears': 3}, 'TestModel', 'Zatrudniono', .7)
+                database.save_prediction({'ExperienceYears': 3}, 'TestModel', 'Spełnia wymagania', .7)
                 self.assertEqual(len(database.history()), 1)
                 self.assertEqual(database.history()[0]['probability'], .7)
                 database.init_db()

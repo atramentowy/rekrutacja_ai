@@ -7,7 +7,7 @@ from database import init_db, save_prediction, history
 
 st.set_page_config(page_title='Klasyfikacja kandydatów',page_icon='📋')
 st.title('System wspomagający analizę kandydatów')
-st.caption('Projekt edukacyjny. Wynik to prognoza historycznej decyzji o zatrudnieniu, nie ocena wartości osoby ani automatyczna decyzja rekrutacyjna.')
+st.caption('Projekt edukacyjny. Wynik to prognoza historycznej decyzji rekrutacyjnej (0/1), prezentowana jako spełnienie lub niespełnienie wymagań — nie jest to obiektywna ocena wartości osoby ani automatyczna decyzja rekrutacyjna.')
 model_file = Path(__file__).resolve().parent / 'model.joblib'
 
 if not model_file.exists():

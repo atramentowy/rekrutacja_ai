@@ -12,7 +12,7 @@ Po uruchomieniu skryptu wstaw faktyczną liczbę rekordów, braków, duplikatów
 Podział 80/20 ze stratyfikacją i `random_state=42`. Wspólna 5-krotna walidacja na treningu, bez przecieku preprocessingu. Modele: regresja logistyczna (liniowa, interpretowalna), KNN (lokalne podobieństwo, wymaga skalowania), drzewo decyzyjne (reguły, ryzyko przeuczenia), las losowy (ensemble, mniej interpretowalny), SVM (granica decyzyjna, wymaga skalowania). Podaj parametry z `train.py`.
 
 ## 4. Wyniki i interpretacja
-Wklej `results/validation_results.csv` i `results/test_results.csv` po treningu. Wstaw pięć plików `confusion_*.png` oraz `model_comparison.png`. Opisz FP (fałszywa prognoza zatrudnienia) i FN (pominięcie prognozowanego zatrudnienia), F1, różnice trening/walidacja i potencjalne przeuczenie. **Nie wpisuj wyników przed faktycznym treningiem.**
+Wklej `results/validation_results.csv` i `results/test_results.csv` po treningu. Wstaw pięć plików `confusion_*.png` oraz `model_comparison.png`. Opisz FP (fałszywa prognoza „spełnia wymagania") i FN (pominięcie kandydata faktycznie spełniającego wymagania), F1, różnice trening/walidacja i potencjalne przeuczenie. **Nie wpisuj wyników przed faktycznym treningiem.**
 
 ## 5. Wybór modelu
 Model wybrano według najwyższego średniego F1 w walidacji. Po treningu wpisz jego nazwę, wyniki i ograniczenia; test służy wyłącznie ocenie końcowej. `model.joblib` zawiera preprocessing, model, cechy i klasy; skrypt sprawdza zgodność predykcji po ponownym odczycie.

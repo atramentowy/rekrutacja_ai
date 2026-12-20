@@ -53,7 +53,7 @@ print(f'Wiersze przed/po czyszczeniu: {before}/{len(df)}')
 print('Braki po kontroli zakresow:\n', df[FEATURES].isna().sum().to_string())
 class_counts = df[TARGET].value_counts().sort_index()
 class_counts.to_csv(OUT / 'class_counts.csv', header=['count'])
-class_counts.plot.bar(title='Rozkład klas: 0 = nie zatrudniono, 1 = zatrudniono')
+class_counts.plot.bar(title='Rozkład klas: 0 = nie spełnia wymagań, 1 = spełnia wymagania')
 plt.xlabel('Klasa'); plt.ylabel('Liczba kandydatów'); plt.tight_layout(); plt.savefig(OUT / 'classes.png'); plt.close()
 for col in ['ExperienceYears', 'InterviewScore', 'SkillScore']:
     df[col].hist(bins=15)
@@ -96,7 +96,7 @@ for name, clf in models.items():
     pred = pipe.predict(X_test)
     test_rows.append({'model':name, 'accuracy':accuracy_score(y_test,pred), 'precision':precision_score(y_test,pred,zero_division=0), 'recall':recall_score(y_test,pred,zero_division=0), 'f1':f1_score(y_test,pred,zero_division=0)})
     (OUT / f'report_{name.replace(" ", "_")}.txt').write_text(classification_report(y_test,pred,zero_division=0), encoding='utf-8')
-    ConfusionMatrixDisplay.from_predictions(y_test,pred,display_labels=['Nie','Tak'],cmap='Blues',values_format='d')
+    ConfusionMatrixDisplay.from_predictions(y_test,pred,display_labels=['Nie spełnia','Spełnia'],cmap='Blues',values_format='d')
     plt.title(name); plt.tight_layout(); plt.savefig(OUT / f'confusion_{name.replace(" ", "_")}.png'); plt.close()
     if name == best_name:
         joblib.dump({'pipeline':pipe,'name':name,'features':FEATURES,'classes':list(map(int,pipe.classes_))},ROOT / 'model.joblib')
