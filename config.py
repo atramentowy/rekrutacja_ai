@@ -32,6 +32,31 @@ MODEL_FILE = ROOT / 'model.joblib'
 DB_FILE = ROOT / 'predictions.sqlite3'
 RESULTS_DIR = ROOT / 'results'
 
+# czytelne tytuły pól formularza (używane też w komunikatach walidacji)
+TITLES = {
+    'EducationLevel': 'Wykształcenie',
+    'ExperienceYears': 'Doświadczenie zawodowe (lata)',
+    'PreviousCompanies': 'Liczba poprzednich pracodawców',
+    'InterviewScore': 'Wynik rozmowy kwalifikacyjnej (0–100)',
+    'SkillScore': 'Wynik testu umiejętności (0–100)',
+    'RecruitmentStrategy': 'Strategia rekrutacyjna',
+}
+
+
+def validate(values):
+    """Sprawdź obecność i zakresy wszystkich cech. Zwraca listę komunikatów błędów."""
+    errors = []
+    for key in FEATURES:
+        value = values.get(key)
+        low, high = RANGES[key]
+        if value is None:
+            errors.append(f'{TITLES[key]}: pole wymagane')
+        elif not isinstance(value, (int, float)):
+            errors.append(f'{TITLES[key]}: nieprawidłowy typ wartości')
+        elif not (low <= value <= high):
+            errors.append(f'{TITLES[key]}: wartość {value} poza zakresem {low}–{high}')
+    return errors
+
 
 def load_model():
     """Wczytaj model z dysku. Rzuca wyjątek, gdy plik nie istnieje lub jest uszkodzony."""

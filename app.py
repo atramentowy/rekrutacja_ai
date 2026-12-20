@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from config import FEATURES, LABELS, RANGES, load_model
+from config import FEATURES, LABELS, TITLES, load_model, validate
 from database import history, init_db, save_prediction
 
 st.set_page_config(page_title='Klasyfikacja kandydatów', page_icon='📋')
@@ -25,26 +25,6 @@ CONTROLS = {
                                 format_func=lambda x: {1: 'Agresywna', 2: 'Umiarkowana',
                                                        3: 'Konserwatywna'}[x]),
 }
-TITLES = {
-    'EducationLevel': 'Wykształcenie',
-    'ExperienceYears': 'Doświadczenie zawodowe (lata)',
-    'PreviousCompanies': 'Liczba poprzednich pracodawców',
-    'InterviewScore': 'Wynik rozmowy kwalifikacyjnej (0–100)',
-    'SkillScore': 'Wynik testu umiejętności (0–100)',
-    'RecruitmentStrategy': 'Strategia rekrutacyjna',
-}
-
-
-def validate(values):
-    """Sprawdź typy i zakresy wszystkich cech. Zwraca listę błędów."""
-    errors = []
-    for key, value in values.items():
-        low, high = RANGES[key]
-        if value is None:
-            errors.append(f'{TITLES[key]}: pole wymagane')
-        elif not (low <= value <= high):
-            errors.append(f'{TITLES[key]}: wartość {value} poza zakresem {low}–{high}')
-    return errors
 
 
 @st.cache_resource
