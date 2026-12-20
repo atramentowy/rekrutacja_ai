@@ -1,10 +1,9 @@
 {
-  "source": "Kaggle / rabieelkharoua / predicting-hiring-decisions-in-recruitment-data",
   "n_original": 1500,
   "n_clean": 1500,
   "train": 1200,
   "test": 300,
-  "best_model": "Logistic Regression",
+  "best_by_cv": "Logistic Regression",
   "features": [
     "EducationLevel",
     "ExperienceYears",
