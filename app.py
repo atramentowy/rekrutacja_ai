@@ -1,7 +1,7 @@
-"""Etap 4 — aplikacja Streamlit: formularz → predykcja → zapis do bazy.
+# Etap 4 — aplikacja Streamlit: formularz → predykcja → zapis do bazy.
 
-Uruchomienie: streamlit run app.py
-"""
+# Uruchomienie: streamlit run app.py
+
 
 from pathlib import Path
 
@@ -13,7 +13,7 @@ from database import history, init_db, save_prediction
 
 st.set_page_config(page_title='Klasyfikacja kandydatów', page_icon='📋')
 
-# --- kontrolki formularza: kontrolka -> zakres z config.RANGES
+# kontrolki formularza: kontrolka -> zakres z config.RANGES
 CONTROLS = {
     'EducationLevel': dict(
         options=[1, 2, 3, 4],
@@ -41,7 +41,7 @@ CONTROLS = {
 
 @st.cache_resource
 def get_model():
-    """Wczytaj model raz na sesję (bez ponownego treningu)."""
+    # Wczytaj model raz na sesję (bez ponownego treningu)
     return load_model()
 
 
@@ -60,7 +60,7 @@ except Exception as exc:
     st.stop()
 
 def render_input(key, title, spec):
-    """Wybierz kontrolkę zależnie od typu cechy: lista kategorii albo pole liczbowe."""
+    # Wybierz kontrolkę zależnie od typu cechy: lista kategorii albo pole liczbowe
     if 'options' in spec:
         return st.selectbox(title, options=spec['options'], format_func=spec['format_func'])
     return st.number_input(title, min_value=spec['min_value'], max_value=spec['max_value'],

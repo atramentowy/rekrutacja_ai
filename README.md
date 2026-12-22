@@ -15,9 +15,9 @@ Zbiór syntetyczny, 1500 rekordów, licencja CC BY 4.0. Plik `data/recruitment.c
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 
-python etap1_analiza.py      # analiza i wykresy → results/
-python etap2_trening.py      # trening 5 modeli → results/
-python etap3_wybor.py        # wybór modelu → model.joblib
+python etap1_analiza.py      # analiza i wykresy -> results/
+python etap2_trening.py      # trening 5 modeli -> results/
+python etap3_wybor.py        # wybór modelu -> model.joblib
 
 streamlit run app.py         # aplikacja: http://localhost:8501
 ```
