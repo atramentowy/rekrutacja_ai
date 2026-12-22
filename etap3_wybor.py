@@ -1,9 +1,8 @@
-"""Etap 3 — wybór modelu i zapis gotowego pipeline'u do model.joblib.
+# Etap 3 wybór modelu i zapis gotowego pipeline'u do model.joblib.
 
-Uruchomienie: python etap3_wybor.py
-Wejście: results/validation_results.csv + results/models/*.joblib (z etapu 2)
-Wyjście: model.joblib + results/metadata.json (uzupełnione o wybór)
-"""
+# Wejście: results/validation_results.csv + results/models/*.joblib (z etapu 2)
+# Wyjście: model.joblib + results/metadata.json (uzupełnione o wybór)
+
 import sys
 
 import numpy as np
@@ -12,6 +11,7 @@ from joblib import dump, load
 
 from config import MODEL_FILE, RESULTS_DIR
 
+# utf 8
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
@@ -19,7 +19,7 @@ MODELS_DIR = RESULTS_DIR / 'models'
 
 
 def choose():
-    """Wybór po najwyższej średniej F1 w walidacji krzyżowej (nie po teście)."""
+    # Wybór po najwyższej średniej F1 w walidacji krzyżowej (nie po teście)
     val = pd.read_csv(RESULTS_DIR / 'validation_results.csv')
     best = val.iloc[0]
     print('Kryterium wyboru: średnie F1 w walidacji 5-fold na zbiorze treningowym.')
@@ -36,7 +36,7 @@ def save_best(name):
     bundle = load(src)
     pipe = bundle['pipeline']
 
-    # zgodność przed zapisem i po odczycie — wymóg etapu 3
+    # zgodność przed zapisem i po odczycie
     dump(bundle, MODEL_FILE)
     reloaded = load(MODEL_FILE)
 

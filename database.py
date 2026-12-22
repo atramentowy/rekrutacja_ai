@@ -1,4 +1,4 @@
-"""Etap 5 — warstwa bazy danych SQLite (zapis i odczyt predykcji)."""
+# Etap 5 baza danych SQLite (zapis i odczyt predykcji)
 import json
 import sqlite3
 from contextlib import closing
@@ -19,18 +19,18 @@ CREATE TABLE IF NOT EXISTS predictions (
 
 
 def connect():
-    """Nowe połączenie. Zamykaj od razu — inaczej na Windows plik zostaje zablokowany."""
+    # Nowe połączenie. Zamykaj od razu. Inaczej na Windows plik zostaje zablokowany
     return sqlite3.connect(DB_FILE)
 
 
 def init_db():
-    """Utwórz tabelę, jeśli nie istnieje. Idempotentne."""
+    # Utwórz tabelę, jeśli nie istnieje
     with closing(connect()) as conn, conn:
         conn.execute(SCHEMA)
 
 
 def save_prediction(data, model_name, prediction, probability):
-    """Zapisz jedną poprawną predykcję. Waliduje prawdopodobieństwo 0–1."""
+    # Zapisz jedną poprawną predykcję. Waliduje prawdopodobieństwo 0–1
     probability = float(probability)
     if not 0.0 <= probability <= 1.0:
         raise ValueError(f'probability musi być z zakresu 0–1, jest {probability}')
@@ -52,7 +52,7 @@ def save_prediction(data, model_name, prediction, probability):
 
 
 def history(limit=50):
-    """Ostatnie predykcje, od najnowszych."""
+    # Wybierz ostatnie predykcje, od najnowszych
     with closing(connect()) as conn:
         conn.row_factory = sqlite3.Row
         rows = conn.execute(

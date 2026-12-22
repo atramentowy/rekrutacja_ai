@@ -2,6 +2,7 @@
 
 Uruchomienie: streamlit run app.py
 """
+
 from pathlib import Path
 
 import pandas as pd
@@ -14,16 +15,27 @@ st.set_page_config(page_title='Klasyfikacja kandydatów', page_icon='📋')
 
 # --- kontrolki formularza: kontrolka -> zakres z config.RANGES
 CONTROLS = {
-    'EducationLevel': dict(options=[1, 2, 3, 4],
-                           format_func=lambda x: {1: 'Licencjat (typ 1)', 2: 'Licencjat (typ 2)',
-                                                  3: 'Magister', 4: 'Doktorat'}[x]),
+    'EducationLevel': dict(
+        options=[1, 2, 3, 4],
+        format_func=lambda x: {
+            1: 'Licencjat (typ 1)',
+            2: 'Licencjat (typ 2)',
+            3: 'Magister',
+            4: 'Doktorat'
+        }[x]
+    ),
     'ExperienceYears': dict(min_value=0, max_value=15, value=3, step=1),
     'PreviousCompanies': dict(min_value=1, max_value=5, value=2, step=1),
     'InterviewScore': dict(min_value=0, max_value=100, value=50, step=1),
     'SkillScore': dict(min_value=0, max_value=100, value=50, step=1),
-    'RecruitmentStrategy': dict(options=[1, 2, 3],
-                                format_func=lambda x: {1: 'Agresywna', 2: 'Umiarkowana',
-                                                       3: 'Konserwatywna'}[x]),
+    'RecruitmentStrategy': dict(
+        options=[1, 2, 3],
+        format_func=lambda x: {
+            1: 'Agresywna',
+            2: 'Umiarkowana',
+            3: 'Konserwatywna'
+        }[x]
+    ),
 }
 
 
@@ -33,10 +45,12 @@ def get_model():
     return load_model()
 
 
-st.title('System wspomagający analizę kandydatów')
-st.caption('Projekt edukacyjny. Wynik to prognoza historycznej decyzji rekrutacyjnej (0/1), '
-           'prezentowana jako spełnienie lub niespełnienie wymagań — nie jest to obiektywna '
-           'ocena wartości osoby ani automatyczna decyzja rekrutacyjna.')
+st.title('System analizy kandydatów')
+st.caption(
+    'Narzędzie ocenia dopasowanie kandydata (spełnia wymagania lub nie) na podstawie '
+    'tego, jak podobne profile były oceniane w poprzednich rekrutacjach. To podpowiedź '
+    'pomocnicza, a nie ostateczna decyzja ani ocena wartości człowieka.'
+)
 
 try:
     bundle = get_model()
@@ -55,7 +69,7 @@ def render_input(key, title, spec):
 
 with st.form('candidate'):
     values = {key: render_input(key, TITLES[key], CONTROLS[key]) for key in FEATURES}
-    submitted = st.form_submit_button('Oblicz prognozę')
+    submitted = st.form_submit_button('Analizuj profil')
 
 if submitted:
     errors = validate(values)
@@ -84,6 +98,6 @@ if submitted:
 
 st.subheader('Historia ostatnich predykcji')
 try:
-    st.dataframe(pd.DataFrame(history()), use_container_width=True)
+    st.dataframe(pd.DataFrame(history()), width='stretch')
 except Exception as exc:
     st.error(f'Nie można odczytać historii: {exc}')

@@ -1,12 +1,13 @@
-"""Etap 1.2 — wczytanie i eksploracyjna analiza danych (Pandas).
+# Etap 1.2 wczytanie i eksploracyjna analiza danych z Pandas
 
-Uruchomienie: python etap1_analiza.py
-Wymaga: data/recruitment.csv (pobrane z Kaggle, patrz README)
-Wyjście: statystyki na konsoli + wykresy PNG w katalogu results/
-"""
+# Wymaga: data/recruitment.csv (pobrane z Kaggle)
+# Wyjście: statystyki na konsoli + wykresy PNG w katalogu results/
+
+
 from pathlib import Path
 import sys
 
+# utf8
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
@@ -25,7 +26,7 @@ OUT.mkdir(exist_ok=True)
 if not DATA.exists():
     raise SystemExit(f'Brak {DATA}. Pobierz CSV z Kaggle zgodnie z README.')
 
-# ---------------------------------------------------------------- 1. Wczytanie
+# 1. Wczytanie
 df = pd.read_csv(DATA)
 
 print('=' * 70)
@@ -38,7 +39,7 @@ print(f'\ndtypes:\n{df.dtypes.to_string()}')
 print(f'\ninfo():')
 df.info()
 
-# ------------------------------------------- 2. Analiza ilościowa i jakościowa
+# 2. Analiza ilościowa i jakościowa
 print('\n' + '=' * 70)
 print('2. ANALIZA')
 print('=' * 70)
@@ -63,14 +64,14 @@ num_cols = df.select_dtypes('number').columns
 print(f'\nkorelacje (zmienne numeryczne):')
 print(df[num_cols].corr().round(2).to_string())
 
-# ------------------------------------------------------------- 3. Wizualizacja
+# 3. Wizualizacja
 print('\n' + '=' * 70)
 print('3. WIZUALIZACJA')
 print('=' * 70)
 
 
 def save(fig, name):
-    """Zapisz wykres i zamknij figurę."""
+    # Zapisz wykres i zamknij figurę
     path = OUT / name
     fig.savefig(path, bbox_inches='tight')
     plt.close(fig)

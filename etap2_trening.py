@@ -1,12 +1,12 @@
-"""Etap 2 — trening i porównanie 5 klasyfikatorów.
+# Etap 2 — trening i porównanie 5 klasyfikatorów
 
-Uruchomienie: python etap2_trening.py
-Wejście:  data/recruitment.csv + config.py
-Wyjście:  results/validation_results.csv, results/test_results.csv,
-          results/report_<modelu>.txt, results/confusion_<modelu>.png,
-          results/model_comparison.png, results/metadata.json,
-          results/models/<modelu>.joblib (5 pipeline'ów do etapu 3)
-"""
+# Wejście:  data/recruitment.csv + config.py
+# Wyjście:  results/validation_results.csv, results/test_results.csv,
+#           results/report_<modelu>.txt, results/confusion_<modelu>.png,
+#           results/model_comparison.png, results/metadata.json,
+#           results/models/<modelu>.joblib (5 pipeline'ów do etapu 3)
+
+
 from pathlib import Path
 import sys
 
@@ -33,6 +33,8 @@ from sklearn.tree import DecisionTreeClassifier
 
 from config import DATA_FILE, FEATURES, LABELS, RANGES, RESULTS_DIR, TARGET
 
+
+# utf8
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
@@ -43,7 +45,7 @@ CAT_COLS = ['EducationLevel', 'RecruitmentStrategy']
 
 
 def load_clean():
-    """Wczytaj CSV, oczyść, zwróć (X, y) oraz raport czyszczenia."""
+    # Wczytaj CSV, oczyść, zwróć (X, y) oraz raport z czyszczenia
     if not DATA_FILE.exists():
         raise SystemExit(f'Brak {DATA_FILE}. Pobierz CSV z Kaggle zgodnie z README.')
     df = pd.read_csv(DATA_FILE)
@@ -78,7 +80,7 @@ def load_clean():
 
 
 def make_preprocessor():
-    """Preprocessing dopasowywany WYŁĄCZNIE na danych treningowych (brak wycieku)."""
+    # Preprocessing dopasowywany wyłącznie na danych treningowych (brak wycieku)
     return ColumnTransformer([
         ('num', Pipeline([
             ('imputer', SimpleImputer(strategy='median')),
@@ -92,7 +94,7 @@ def make_preprocessor():
 
 
 def make_models():
-    """Pięć różnych algorytmów klasyfikacji (wymóg: minimum 5)."""
+    # Pięć różnych algorytmów klasyfikacji (wymagane minimum 5)
     return {
         'Logistic Regression': LogisticRegression(max_iter=1000, random_state=42),
         'KNN': KNeighborsClassifier(n_neighbors=7),
@@ -103,7 +105,7 @@ def make_models():
 
 
 def evaluate(X_train, X_test, y_train, y_test):
-    """Walidacja krzyżowa 5-fold + ocena na wspólnym zbiorze testowym."""
+    # Walidacja krzyżowa 5-fold + ocena na wspólnym zbiorze testowym
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     scoring = {'accuracy': 'accuracy', 'precision': 'precision',
                'recall': 'recall', 'f1': 'f1'}
@@ -115,7 +117,7 @@ def evaluate(X_train, X_test, y_train, y_test):
     for name, clf in make_models().items():
         pipe = Pipeline([('preprocess', pre), ('classifier', clf)])
 
-        # --- walidacja krzyżowa na treningu
+        # walidacja krzyżowa na treningu
         scores = cross_validate(pipe, X_train, y_train, cv=cv, scoring=scoring,
                                 return_train_score=True)
         val_rows.append({
@@ -125,7 +127,7 @@ def evaluate(X_train, X_test, y_train, y_test):
             'train_f1': float(np.mean(scores['train_f1'])),
         })
 
-        # --- finalne dopasowanie i test (bez dalszego strojenia)
+        # finalne dopasowanie i test (bez dalszego strojenia)
         pipe.fit(X_train, y_train)
         pred = pipe.predict(X_test)
         test_rows.append({
