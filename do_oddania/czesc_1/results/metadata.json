@@ -1,0 +1,16 @@
+{
+  "n_original": 1500,
+  "n_clean": 1500,
+  "train": 1200,
+  "test": 300,
+  "best_by_cv": "Logistic Regression",
+  "features": [
+    "EducationLevel",
+    "ExperienceYears",
+    "PreviousCompanies",
+    "InterviewScore",
+    "SkillScore",
+    "RecruitmentStrategy"
+  ],
+  "random_state": 42
+}
